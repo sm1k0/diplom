@@ -1,0 +1,18 @@
+{% extends "siteui/auth/auth_base.html" %}
+{% block title %}Восстановление · Tusk{% endblock %}
+{% block content %}
+  <h1 class="h1">Восстановление пароля</h1>
+  <p class="muted">Заглушка интерфейса. В продакшене: отправка письма со ссылкой на восстановление.</p>
+
+  <form class="form" method="post" action="#">
+    <div class="field">
+      <label>Почта</label>
+      <input type="email" placeholder="name@mpt.ru" required />
+    </div>
+    <button class="btn btn-primary full" type="button">Отправить ссылку</button>
+  </form>
+
+  <div class="auth-links">
+    <a href="{% url 'ui:login' %}">Назад ко входу</a>
+  </div>
+{% endblock %}

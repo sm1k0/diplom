@@ -1,0 +1,80 @@
+{% extends "siteui/base.html" %}
+{% block title %}Админ панель · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="admin-panel">
+  <div class="page-head">
+    <div>
+      <h1 class="h1">Админ панель</h1>
+      <div class="muted">управление workspace: участники, роли, инвайты, аудит</div>
+    </div>
+  </div>
+
+  <div class="card glass" style="margin-bottom:12px">
+    <div class="row" style="gap:10px; flex-wrap:wrap">
+      <select class="input" id="adWorkspace" style="max-width:340px"></select>
+      <button class="btn btn-ghost" type="button" id="adReload">обновить</button>
+    </div>
+    <div class="muted" id="adHint" style="margin-top:10px"></div>
+  </div>
+
+  <div class="grid2">
+    {% if UI_CAN_WORKSPACE_MEMBERS_MANAGE %}
+      <div class="card glass">
+        <div class="card-title">Участники</div>
+        <div class="list" id="adMembers"><div class="muted">загрузка...</div></div>
+      </div>
+    {% endif %}
+
+    {% if UI_CAN_WORKSPACE_INVITES_MANAGE %}
+      <div class="card glass">
+        <div class="card-title">Инвайты</div>
+        <form id="adInviteForm" class="row" style="gap:10px; flex-wrap:wrap">
+          <input class="input" name="email" placeholder="почта (необязательно)" style="max-width:220px" />
+          <select class="input" name="role_id" id="adInviteRole" style="max-width:180px"></select>
+          <button class="btn btn-primary" type="submit">создать</button>
+        </form>
+        <div class="divider"></div>
+        <div class="list" id="adInvites"><div class="muted">нет данных</div></div>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if UI_CAN_WORKSPACE_PERMS_MANAGE %}
+    <div class="card glass permissions-matrix-shell" style="margin-top:12px">
+      <div class="card-title">Матрица прав ролей</div>
+      <div class="muted" style="margin-bottom:10px">Включай/выключай функции для каждой роли workspace.</div>
+      <div class="row matrix-toolbar">
+        <input class="input matrix-search" id="adPermsSearch" placeholder="Поиск по действию или коду" autocomplete="off" />
+        <div class="badge badge-dim mono" id="adPermsCount">—</div>
+      </div>
+      <div class="table-wrap matrix-wrap">
+        <table class="table matrix-table" id="adPermsTable">
+          <thead><tr><th>действие</th><th>роли</th></tr></thead>
+          <tbody><tr><td class="muted" colspan="8">загрузка...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="muted" id="adPermsHint" style="margin-top:10px"></div>
+    </div>
+  {% endif %}
+
+  {% if UI_CAN_AUDIT_VIEW %}
+    <div class="card glass" style="margin-top:12px">
+      <div class="card-title">Аудит (последние события)</div>
+      <div class="list" id="adAudit"><div class="muted">загрузка...</div></div>
+      <div class="row" id="adAuditPager" style="gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px">
+        <button class="btn btn-ghost" type="button" id="adAuditPrev">←</button>
+        <div class="muted mono" id="adAuditPageInfo">—</div>
+        <button class="btn btn-ghost" type="button" id="adAuditNext">→</button>
+        <div style="flex:1"></div>
+        <div class="muted">на странице</div>
+        <select class="input" id="adAuditPageSize" style="max-width:120px">
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

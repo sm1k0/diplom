@@ -1,0 +1,183 @@
+{% extends "siteui/base.html" %}
+{% block title %}Настройки · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="settings">
+<div class="page-head">
+  <div>
+    <h1 class="h1">Настройки</h1>
+    <div class="muted">Язык интерфейса, тема, уведомления и поведение UI.</div>
+  </div>
+</div>
+
+{% if messages %}
+  {% for m in messages %}
+    <div class="toast">{{ m }}</div>
+  {% endfor %}
+{% endif %}
+
+{% if form.errors %}
+  <div class="alert alert-danger" style="margin-bottom:12px">
+    <div style="font-weight:700; margin-bottom:6px">Проверь поля формы:</div>
+    {% for field in form %}
+      {% for error in field.errors %}
+        <div>• {{ field.label }}: {{ error }}</div>
+      {% endfor %}
+    {% endfor %}
+    {% for error in form.non_field_errors %}
+      <div>• {{ error }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<form method="post" class="grid2 settings-grid">
+  {% csrf_token %}
+
+  <div class="card glass settings-span-2">
+    <div class="card-title">Интерфейс</div>
+
+    <div class="field">
+      <label class="label">Язык</label>
+      {{ form.language }}
+      <div class="muted">Применяется сразу после сохранения.</div>
+    </div>
+
+    <div class="field">
+      <label class="label">Тема</label>
+      {{ form.theme }}
+      <div class="muted">Если выберешь <b>Custom</b>, палитра возьмётся из раздела ниже. Можно включить кастомные значения и поверх обычных тем.</div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div>Кастомные цвета</div>
+        <div class="muted">Применять твою палитру (CSS‑переменные) для темы Custom или как оверрайд.</div>
+      </div>
+      <label class="switch">{{ form.theme_custom_enabled }}<span></span></label>
+    </div>
+
+    <div class="field">
+      <label class="label">Часовой пояс</label>
+      {{ form.timezone }}
+      <div class="muted">Например: UTC, Europe/Moscow, Europe/Berlin.</div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div>Компактный режим</div>
+        <div class="muted">Меньше отступов в списках и таблицах.</div>
+      </div>
+      <label class="switch">{{ form.compact_mode }}<span></span></label>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div>Glow‑подсветка</div>
+        <div class="muted">Акцентные неоновые подсказки в стиле Neo-tech.</div>
+      </div>
+      <label class="switch">{{ form.enable_glow }}<span></span></label>
+    </div>
+  </div>
+
+  <div class="card glass" id="themeEditor">
+    <div class="card-title">Пользовательская тема</div>
+    <div class="muted" style="margin-bottom:12px">Настрой переменные интерфейса. Изменения применяются сразу на этой странице и сохраняются по кнопке «Сохранить».</div>
+
+    {{ form.theme_custom }}
+
+    <div class="theme-grid">
+      <div class="theme-field">
+        <label class="label">Фон</label>
+        <input type="color" data-theme-key="bg" class="input theme-color" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Фон 2</label>
+        <input type="color" data-theme-key="bg2" class="input theme-color" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Поверхность</label>
+        <input type="text" data-theme-key="surface" class="input theme-text" placeholder="rgba(18,24,38,.72)" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Обводка</label>
+        <input type="text" data-theme-key="stroke" class="input theme-text" placeholder="rgba(255,255,255,.08)" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Текст</label>
+        <input type="color" data-theme-key="text" class="input theme-color" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Muted</label>
+        <input type="color" data-theme-key="muted" class="input theme-color" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Primary</label>
+        <input type="color" data-theme-key="primary" class="input theme-color" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Cyan</label>
+        <input type="color" data-theme-key="cyan" class="input theme-color" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Success</label>
+        <input type="color" data-theme-key="success" class="input theme-color" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Warn</label>
+        <input type="color" data-theme-key="warn" class="input theme-color" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Danger</label>
+        <input type="color" data-theme-key="danger" class="input theme-color" />
+      </div>
+      <div class="theme-field">
+        <label class="label">Radius</label>
+        <input type="range" min="8" max="32" step="1" data-theme-key="radius" class="theme-range" />
+        <div class="muted mono" data-theme-readout="radius"></div>
+      </div>
+      <div class="theme-field">
+        <label class="label">Blur</label>
+        <input type="range" min="0" max="28" step="1" data-theme-key="blur" class="theme-range" />
+        <div class="muted mono" data-theme-readout="blur"></div>
+      </div>
+    </div>
+
+    <div class="theme-actions">
+      <button class="btn btn-ghost" type="button" id="themeResetBtn">Сбросить</button>
+      <button class="btn btn-ghost" type="button" id="themeFromCurrentBtn">Взять из текущей темы</button>
+    </div>
+  </div>
+
+  <div class="card glass">
+    <div class="card-title">Уведомления</div>
+
+    <div class="setting-row">
+      <div>
+        <div>Новые сообщения</div>
+        <div class="muted">Уведомлять о сообщениях в чатах.</div>
+      </div>
+      <label class="switch">{{ form.notify_chat }}<span></span></label>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div>Назначения задач</div>
+        <div class="muted">Уведомлять, когда вас назначили исполнителем.</div>
+      </div>
+      <label class="switch">{{ form.notify_tasks }}<span></span></label>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div>Упоминания</div>
+        <div class="muted">Уведомлять при @упоминаниях.</div>
+      </div>
+      <label class="switch">{{ form.notify_mentions }}<span></span></label>
+    </div>
+
+    <div class="row" style="justify-content:flex-end; margin-top:14px">
+      <button class="btn btn-primary" type="submit">Сохранить</button>
+    </div>
+  </div>
+</form>
+</div>
+{% endblock %}

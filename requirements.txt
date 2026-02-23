@@ -1,0 +1,16 @@
+Django>=5.1,<5.2
+djangorestframework>=3.15
+python-dotenv>=1.0
+psycopg2-binary>=2.9
+djangorestframework-simplejwt>=5.3
+django-cors-headers>=4.4
+channels>=4.1
+channels-redis>=4.2
+daphne>=4.1
+
+python-docx>=1.1
+openpyxl>=3.1
+matplotlib>=3.8
+sentry-sdk[django]>=2.8
+boto3>=1.35
+django-storages>=1.14

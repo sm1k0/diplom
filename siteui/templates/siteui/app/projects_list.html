@@ -1,0 +1,21 @@
+{% extends "siteui/base.html" %}
+{% block title %}Проекты · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="projects-list">
+<div class="page-head">
+  <div>
+    <h1 class="h1">Проекты</h1>
+    <div class="muted">проекты в твоих workspace</div>
+  </div>
+  <div class="head-actions">
+    {% if UI_CAN_PROJECT_CREATE %}
+      <button class="btn btn-primary" type="button" id="newProjectBtn">+ новый проект</button>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid3" id="projectsGrid">
+  <div class="muted">загрузка...</div>
+</div>
+</div>
+{% endblock %}

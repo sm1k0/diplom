@@ -1,0 +1,196 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE|default:'ru' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Tusk Manager{% endblock %}</title>
+  <link rel="icon" href="/static/siteui/favicon.ico">
+  <link rel="stylesheet" href="{% static 'siteui/css/neo.css' %}?v=20260219-14">
+  {% if request.user.is_authenticated %}
+    {% with css=request.user.custom_theme_css_inline %}
+      {% if css %}
+        <style id="userThemeVars">:root{ {{ css|safe }} }</style>
+      {% endif %}
+    {% endwith %}
+  {% endif %}
+  {% block head %}{% endblock %}
+</head>
+{% if request.user.is_authenticated %}
+  {% with u=request.user %}
+  <body class="neo theme-{{ u.theme }}{% if u.compact_mode %} compact{% endif %}{% if not u.enable_glow %} no-glow{% endif %}" style="{{ u.custom_theme_css_inline }}">
+  {% endwith %}
+{% else %}
+  <body class="neo theme-neo">
+{% endif %}
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">⟡</div>
+        <div class="brand-text">
+          <div class="brand-name">Tusk</div>
+          <div class="brand-sub">таск-менеджер</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item" href="{% url 'ui:dashboard' %}"><span class="nav-icon">🏠</span><span class="nav-label">Дашборд</span></a>
+        {% if UI_CAN_PROJECT_VIEW %}
+          <a class="nav-item" href="{% url 'ui:projects_list' %}"><span class="nav-icon">📁</span><span class="nav-label">Проекты</span></a>
+        {% endif %}
+        {% if UI_CAN_TASK_VIEW %}
+          <a class="nav-item" href="{% url 'ui:tasks_list' %}"><span class="nav-icon">✅</span><span class="nav-label">Задачи</span></a>
+          <a class="nav-item" href="{% url 'ui:tasks_kanban' %}"><span class="nav-icon">🗂️</span><span class="nav-label">Канбан</span></a>
+        {% endif %}
+        {% if UI_CAN_CHAT_VIEW %}
+          <a class="nav-item" href="{% url 'ui:messages' %}"><span class="nav-icon">💬</span><span class="nav-label">Сообщения</span></a>
+        {% endif %}
+        <a class="nav-item" href="{% url 'ui:notifications' %}"><span class="nav-icon">🔔</span><span class="nav-label">Уведомления</span></a>
+        {% if UI_CAN_REPORTS_VIEW %}
+          <a class="nav-item" href="{% url 'ui:analytics' %}"><span class="nav-icon">📊</span><span class="nav-label">Аналитика</span></a>
+        {% endif %}
+        {% if UI_CAN_AI_ANALYTICS_VIEW %}
+          <a class="nav-item" href="{% url 'ui:analytics_ai' %}"><span class="nav-icon">🧠</span><span class="nav-label">{% if request.LANGUAGE_CODE|slice:":2" == "en" %}AI Analytics{% else %}ИИ-аналитика{% endif %}</span></a>
+        {% endif %}
+        <a class="nav-item" href="{% url 'ui:calendar' %}"><span class="nav-icon">📅</span><span class="nav-label">Календарь</span></a>
+        <div class="nav-sep"></div>
+        <a class="nav-item" href="{% url 'ui:profile' %}"><span class="nav-icon">👤</span><span class="nav-label">Профиль</span></a>
+        <a class="nav-item" href="{% url 'ui:settings' %}"><span class="nav-icon">⚙️</span><span class="nav-label">Настройки</span></a>
+        {% if UI_CAN_ADMIN_PANEL %}
+          <a class="nav-item" href="{% url 'ui:admin_panel' %}"><span class="nav-icon">🛡️</span><span class="nav-label">Админ-панель</span></a>
+        {% endif %}
+      </nav>
+
+      <div class="sidebar-footer">
+        {% if request.user.is_authenticated %}
+          <div class="user-pill">
+            <div class="avatar" id="sidebarUserAvatar">
+              {% if request.user.avatar_url %}
+                <img src="{{ request.user.avatar_url }}" alt="{{ request.user.username }}" loading="lazy" />
+              {% else %}
+                {{ request.user.username|slice:":1"|upper }}
+              {% endif %}
+            </div>
+            <div class="user-meta">
+              <div class="user-name" id="sidebarUserName">{{ request.user.username }}</div>
+              <div class="user-mail" id="sidebarUserEmail">{{ request.user.email }}</div>
+            </div>
+          </div>
+          <a class="btn btn-ghost full" href="{% url 'ui:logout' %}">Выйти</a>
+        {% else %}
+          <a class="btn btn-primary full" href="{% url 'ui:login' %}">Войти</a>
+        {% endif %}
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" type="button" id="toggleSidebar" aria-label="Показать/скрыть меню">☰</button>
+        <div class="search">
+          <form class="search-form" action="{% url 'ui:search' %}" method="get">
+            <input name="q" value="{{ request.GET.q|default:'' }}" placeholder="Поиск задач, проектов, чатов…" />
+          </form>
+        </div>
+        <div class="top-actions">
+          <form class="lang-form" action="{% url 'set_language' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+            {% get_current_language as CURRENT_LANG %}
+            {% get_available_languages as LANGS %}
+            <select name="language" class="lang-select" onchange="this.form.submit()">
+              {% for code, name in LANGS %}
+                <option value="{{ code }}" {% if code == CURRENT_LANG %}selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+          </form>
+          <a class="icon-btn" href="{% url 'ui:notifications' %}" aria-label="Уведомления">
+            🔔
+            <span class="badge-dot" id="notifBadge" hidden></span>
+          </a>
+          {% if UI_CAN_CHAT_VIEW %}
+            <a class="icon-btn" href="{% url 'ui:messages' %}" aria-label="Сообщения">💬</a>
+          {% endif %}
+          <button class="icon-btn" type="button" id="toggleFocus" aria-label="Режим фокуса">⛶</button>
+        </div>
+      </header>
+
+      <section class="content">
+        {% block content %}{% endblock %}
+      </section>
+    </main>
+  </div>
+
+  <script src="{% static 'siteui/js/neo.js' %}?v=20260219-14"></script>
+  {% if request.user.is_authenticated %}
+    <script>
+      window.__USER_ID = {{ request.user.id }};
+      window.__USERNAME = "{{ request.user.username|escapejs }}";
+      window.__USER_AVATAR_URL = "{{ request.user.avatar_url|default:''|escapejs }}";
+      window.__IS_ADMIN = {{ UI_IS_ADMIN|yesno:"true,false" }};
+      window.__UI_FLAGS = {
+        admin_panel: {{ UI_CAN_ADMIN_PANEL|yesno:"true,false" }},
+        workspace_members_manage: {{ UI_CAN_WORKSPACE_MEMBERS_MANAGE|yesno:"true,false" }},
+        workspace_invites_manage: {{ UI_CAN_WORKSPACE_INVITES_MANAGE|yesno:"true,false" }},
+        workspace_permissions_manage: {{ UI_CAN_WORKSPACE_PERMS_MANAGE|yesno:"true,false" }},
+        workspace_settings_manage: {{ UI_CAN_WORKSPACE_SETTINGS_MANAGE|yesno:"true,false" }},
+        audit_view: {{ UI_CAN_AUDIT_VIEW|yesno:"true,false" }},
+        project_view: {{ UI_CAN_PROJECT_VIEW|yesno:"true,false" }},
+        project_create: {{ UI_CAN_PROJECT_CREATE|yesno:"true,false" }},
+        project_update: {{ UI_CAN_PROJECT_UPDATE|yesno:"true,false" }},
+        project_members_manage: {{ UI_CAN_PROJECT_MEMBERS_MANAGE|yesno:"true,false" }},
+        task_view: {{ UI_CAN_TASK_VIEW|yesno:"true,false" }},
+        task_create: {{ UI_CAN_TASK_CREATE|yesno:"true,false" }},
+        task_update: {{ UI_CAN_TASK_UPDATE|yesno:"true,false" }},
+        task_delete: {{ UI_CAN_TASK_DELETE|yesno:"true,false" }},
+        task_move: {{ UI_CAN_TASK_MOVE|yesno:"true,false" }},
+        task_comment_create: {{ UI_CAN_TASK_COMMENT_CREATE|yesno:"true,false" }},
+        task_comment_delete: {{ UI_CAN_TASK_COMMENT_DELETE|yesno:"true,false" }},
+        task_attachment_upload: {{ UI_CAN_TASK_ATTACHMENT_UPLOAD|yesno:"true,false" }},
+        task_attachment_delete: {{ UI_CAN_TASK_ATTACHMENT_DELETE|yesno:"true,false" }},
+        task_template_manage: {{ UI_CAN_TASK_TEMPLATE_MANAGE|yesno:"true,false" }},
+        kanban_manage: {{ UI_CAN_KANBAN_MANAGE|yesno:"true,false" }},
+        reports_view: {{ UI_CAN_REPORTS_VIEW|yesno:"true,false" }},
+        ai_analytics_view: {{ UI_CAN_AI_ANALYTICS_VIEW|yesno:"true,false" }},
+        reports_export: {{ UI_CAN_REPORTS_EXPORT|yesno:"true,false" }},
+        chat_view: {{ UI_CAN_CHAT_VIEW|yesno:"true,false" }},
+        chat_create: {{ UI_CAN_CHAT_CREATE|yesno:"true,false" }},
+        chat_send: {{ UI_CAN_CHAT_SEND|yesno:"true,false" }}
+      };
+    </script>
+  {% endif %}
+  {% block scripts %}{% endblock %}
+
+
+  <!-- Command palette -->
+  <div class="cmdk-overlay" id="cmdkOverlay" hidden>
+    <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmdk-top">
+        <input class="cmdk-input" id="cmdkInput" type="text" placeholder="Поиск: задачи, проекты, сообщения…" autocomplete="off" spellcheck="false" />
+        <div class="cmdk-hints">
+          <span class="cmdk-chip">enter</span>
+          <button class="cmdk-chip cmdk-close" type="button" id="cmdkCloseBtn" aria-label="Закрыть">esc</button>
+        </div>
+      </div>
+      <div class="cmdk-sep"></div>
+      <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="Results"></div>
+      <div class="cmdk-footer muted">
+        ctrl+k открыть · ↑↓ навигация · enter перейти · esc закрыть · alt+f focus
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal modal -->
+  <div class="modal-overlay" id="uiModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title" id="uiModalTitle">—</div>
+        <button class="icon-btn" type="button" id="uiModalClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="uiModalBody"></div>
+      <div class="modal-actions" id="uiModalActions"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-relevant="additions"></div>
+</body>
+</html>

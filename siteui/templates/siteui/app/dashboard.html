@@ -1,0 +1,45 @@
+{% extends "siteui/base.html" %}
+{% block title %}Дашборд · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="dashboard">
+<div class="page-head">
+  <div>
+    <h1 class="h1">Дашборд</h1>
+    <div class="muted">Сводка по задачам, проектам и активности.</div>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-primary" href="{% url 'ui:task_create' %}">+ новая задача</a>
+    <a class="btn btn-ghost" href="{% url 'ui:projects_list' %}">проекты</a>
+  </div>
+</div>
+
+<div class="grid4" id="dashCards">
+  <div class="card glass"><div class="card-label muted">всего задач</div><div class="card-value">...</div><div class="card-line"></div></div>
+  <div class="card glass"><div class="card-label muted">выполнено</div><div class="card-value">...</div><div class="card-line"></div></div>
+  <div class="card glass"><div class="card-label muted">просрочено</div><div class="card-value">...</div><div class="card-line"></div></div>
+  <div class="card glass"><div class="card-label muted">назначено мне</div><div class="card-value">...</div><div class="card-line"></div></div>
+</div>
+
+<div class="grid2">
+  <div class="card glass">
+    <div class="card-title">Активность</div>
+    <div class="list" id="dashActivity"><div class="muted">загрузка...</div></div>
+  </div>
+
+  <div class="card glass">
+    <div class="card-title">Быстрые фильтры</div>
+    <div class="chips">
+      <a class="chip" href="{% url 'ui:tasks_list' %}?my=1">мои задачи</a>
+      <a class="chip" href="{% url 'ui:tasks_list' %}?due=overdue">просрочено</a>
+      <a class="chip" href="{% url 'ui:tasks_kanban' %}">канбан</a>
+      <a class="chip" href="{% url 'ui:messages' %}">сообщения</a>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="muted">подсказка</div>
+    <div>канбан удобен для потока работы, список — для контроля и аудита.</div>
+  </div>
+</div>
+</div>
+{% endblock %}

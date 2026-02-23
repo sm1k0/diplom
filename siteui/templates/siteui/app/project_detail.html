@@ -1,0 +1,44 @@
+{% extends "siteui/base.html" %}
+{% block title %}Проект · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="project-detail" data-project-id="{{ project_id|default:'' }}">
+<div class="page-head">
+  <div>
+    <div class="muted mono" id="prKey">...</div>
+    <h1 class="h1" id="prName">проект</h1>
+    <div class="muted" id="prDesc"></div>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-ghost" href="{% url 'ui:projects_list' %}">назад</a>
+    <a class="btn btn-primary" id="prChatLink" href="{% url 'ui:messages' %}">чат проекта</a>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card glass">
+    <div class="card-title">Участники</div>
+    <div class="list" id="prMembers"></div>
+    <div class="divider"></div>
+    <div class="row" style="justify-content:flex-end; gap:10px">
+      <button class="btn btn-ghost" type="button" id="exportCsv">csv</button>
+      <button class="btn btn-ghost" type="button" id="exportXlsx">xlsx</button>
+      <button class="btn btn-ghost" type="button" id="exportDocx">docx</button>
+      <label class="btn btn-ghost" style="cursor:pointer">
+        импорт csv <input type="file" id="importCsv" accept="text/csv" hidden />
+      </label>
+    </div>
+  </div>
+
+  <div class="card glass">
+    <div class="card-title">Активность</div>
+    <div class="list" id="prActivity"></div>
+    <div class="divider"></div>
+    <div class="chips">
+      <a class="chip" id="openKanban" href="{% url 'ui:tasks_kanban' %}">канбан</a>
+      <a class="chip" id="openTasks" href="{% url 'ui:tasks_list' %}">список задач</a>
+      <a class="chip" id="openAnalytics" href="{% url 'ui:analytics' %}">аналитика</a>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}

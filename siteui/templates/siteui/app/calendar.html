@@ -1,0 +1,31 @@
+{% extends "siteui/base.html" %}
+{% block title %}Календарь · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="calendar">
+  <div class="page-head">
+    <div>
+      <h1 class="h1">Календарь</h1>
+      <div class="muted">недельный вид задач по дедлайнам</div>
+    </div>
+    <div class="head-actions">
+      <button class="btn btn-ghost" type="button" id="calPrev">←</button>
+      <div class="badge badge-dim mono" id="calRange">…</div>
+      <button class="btn btn-ghost" type="button" id="calNext">→</button>
+    </div>
+  </div>
+
+  <div class="card glass" style="margin-bottom:12px">
+    <div class="row" style="gap:10px; flex-wrap:wrap">
+      <select class="input" id="calProject" style="max-width:320px"></select>
+      <button class="btn btn-ghost" type="button" id="calToday">сегодня</button>
+      <button class="btn btn-ghost" type="button" id="calReload">обновить</button>
+    </div>
+  </div>
+
+  <div class="card glass">
+    <div class="calendar" id="calGrid">
+      <div class="muted" style="padding:12px">загрузка...</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

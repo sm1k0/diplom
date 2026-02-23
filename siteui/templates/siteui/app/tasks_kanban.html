@@ -1,0 +1,33 @@
+{% extends "siteui/base.html" %}
+{% block title %}Канбан · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="tasks-kanban">
+<div class="page-head">
+  <div>
+    <h1 class="h1">Канбан</h1>
+    <div class="muted">перетаскивай карточки между колонками</div>
+  </div>
+  <div class="head-actions">
+    {% if UI_CAN_TASK_CREATE %}
+      <a class="btn btn-primary" href="{% url 'ui:task_create' %}">+ новая задача</a>
+    {% endif %}
+    <a class="btn btn-ghost" href="{% url 'ui:tasks_list' %}">список</a>
+  </div>
+</div>
+
+<div class="card glass" style="margin-bottom:12px">
+  <div class="row" style="gap:10px; flex-wrap:wrap">
+    <select class="input" id="kanbanProject" style="max-width:260px"></select>
+    <select class="input" id="kanbanAssignee" style="max-width:220px"></select>
+    <button class="btn btn-ghost" type="button" id="kanbanReload">обновить</button>
+    {% if UI_CAN_KANBAN_MANAGE %}
+      <button class="btn btn-ghost" type="button" id="kanbanSettings">настройки канбана</button>
+    {% endif %}
+  </div>
+</div>
+
+<div class="kanban" id="kanbanBoard">
+  <div class="muted" style="padding:12px">загрузка...</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+from django.apps import AppConfig
+
+
+# Summary: Класс `AuditConfig` описывает сущность и связанную с ней логику.
+class AuditConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'audit'

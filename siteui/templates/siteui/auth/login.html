@@ -1,0 +1,32 @@
+{% extends "siteui/auth/auth_base.html" %}
+{% block title %}Вход · Tusk{% endblock %}
+{% block content %}
+  <h1 class="h1">Вход</h1>
+  <p class="muted">Войдите в аккаунт.</p>
+
+  <form method="post" class="form">
+    {% csrf_token %}
+    <div class="field">
+      <label>Логин</label>
+      {{ form.username }}
+    </div>
+    <div class="field">
+      <label>Пароль</label>
+      {{ form.password }}
+    </div>
+
+    {% if form.errors %}
+      <div class="alert alert-danger">
+        Неверные данные. Попробуйте ещё раз.
+      </div>
+    {% endif %}
+
+    <button class="btn btn-primary full" type="submit">Войти</button>
+  </form>
+
+  <div class="auth-links">
+    <a href="{% url 'ui:forgot' %}">Забыли пароль</a>
+    <span class="dot">•</span>
+    <a href="{% url 'ui:register' %}">Создать аккаунт</a>
+  </div>
+{% endblock %}

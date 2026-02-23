@@ -1,0 +1,68 @@
+{% extends "siteui/base.html" %}
+{% block title %}Новая задача · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="task-create">
+<div class="page-head">
+  <div>
+    <h1 class="h1">Создать задачу</h1>
+    <div class="muted">Создание задачи через API (SPA).</div>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-ghost" href="{% url 'ui:tasks_list' %}">Назад</a>
+  </div>
+</div>
+
+<div class="card glass">
+  <form class="form" id="taskCreateForm">
+    <div class="field">
+      <label>Шаблон</label>
+      <select class="input" id="tmplSelect"><option value="">— без шаблона —</option></select>
+    </div>
+    <div class="field">
+      <label>Название</label>
+      <input class="input" id="taskTitleInput" placeholder="Название задачи" />
+    </div>
+    <div class="field">
+      <label>Описание</label>
+      <textarea class="textarea" id="taskDescInput" rows="5" placeholder="Детали…"></textarea>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label>Проект</label>
+        <select class="input" id="taskProject"></select>
+      </div>
+      <div class="field">
+        <label>Приоритет</label>
+        <select class="input" id="taskPriority">
+          <option value="1">низкий</option>
+          <option value="2" selected>средний</option>
+          <option value="3">высокий</option>
+          <option value="4">срочно</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Срок</label>
+        <input class="input" id="taskDue" type="date" />
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label>Статус</label>
+        <select class="input" id="taskStatus"></select>
+      </div>
+      <div class="field">
+        <label>Исполнитель</label>
+        <select class="input" id="taskAssignee"><option value="">— не назначено —</option></select>
+      </div>
+    </div>
+
+    <div class="row mt16">
+      <button class="btn btn-primary" type="submit">создать</button>
+      <button class="btn btn-ghost" type="reset">сброс</button>
+    </div>
+  </form>
+</div>
+</div>
+{% endblock %}

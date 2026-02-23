@@ -1,0 +1,71 @@
+{% extends "siteui/base.html" %}
+{% block title %}Профиль · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="profile">
+  <div class="page-head">
+    <div>
+      <h1 class="h1">Профиль</h1>
+      <div class="muted">данные аккаунта</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card glass">
+      <div class="card-title">Информация</div>
+      <form id="profileForm">
+        <div class="field">
+          <label class="label">Логин</label>
+          <input class="input" id="pfUsername" readonly />
+        </div>
+        <div class="field">
+          <label class="label">Почта</label>
+          <input class="input" id="pfEmail" readonly />
+        </div>
+        <div class="field">
+          <label class="label">Имя</label>
+          <input class="input" id="pfFirst" name="first_name" />
+        </div>
+        <div class="field">
+          <label class="label">Фамилия</label>
+          <input class="input" id="pfLast" name="last_name" />
+        </div>
+        <div class="field">
+          <label class="label">Аватар URL</label>
+          <input class="input" id="pfAvatar" name="avatar_url" placeholder="ссылка на изображение" />
+          <div class="muted" style="margin-top:6px">Допустимы только http/https.</div>
+        </div>
+        <div class="field">
+          <label class="label">Загрузить аватар</label>
+          <div class="row" style="gap:10px; flex-wrap:wrap; align-items:center">
+            <input class="input" id="pfAvatarFile" type="file" accept="image/*" style="max-width:340px" />
+            <button class="btn btn-ghost" id="pfAvatarUploadBtn" type="button">загрузить</button>
+          </div>
+          <div class="muted" style="margin-top:6px">До 5MB, форматы: jpg/png/gif/webp/bmp.</div>
+        </div>
+        <div class="row" style="justify-content:flex-end; margin-top:14px">
+          <button class="btn btn-primary" type="submit">сохранить</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card glass">
+      <div class="card-title">Предпросмотр</div>
+      <div class="user-pill profile-preview-pill">
+        <div class="avatar avatar-lg" id="pfAvatarPreview">U</div>
+        <div class="user-meta">
+          <div class="user-name" id="pfPreviewName">—</div>
+          <div class="user-mail" id="pfPreviewMail">—</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="card-title">Безопасность</div>
+      <div class="muted">смена пароля: можно добавить через email flow или отдельный endpoint.</div>
+      <div class="divider"></div>
+      <div class="row" style="justify-content:space-between; gap:10px; flex-wrap:wrap">
+        <a class="btn btn-ghost" href="{% url 'ui:forgot' %}">восстановить пароль</a>
+        <a class="btn btn-ghost" href="/admin/password_change/">сменить пароль (django)</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

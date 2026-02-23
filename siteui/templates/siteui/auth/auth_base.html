@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Auth · Tusk{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'siteui/css/neo.css' %}?v=20260219-14">
+</head>
+<body class="neo auth">
+  <div class="auth-shell">
+    <div class="auth-card glass">
+      <div class="auth-brand">
+        <div class="logo big">⟡</div>
+        <div>
+          <div class="brand-name">Tusk Manager</div>
+          <div class="brand-sub">Neo-tech task & chat</div>
+        </div>
+      </div>
+      {% block content %}{% endblock %}
+    </div>
+    <div class="auth-bg"></div>
+  </div>
+</body>
+</html>

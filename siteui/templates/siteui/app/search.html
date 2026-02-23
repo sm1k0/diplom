@@ -1,0 +1,32 @@
+{% extends "siteui/base.html" %}
+{% block title %}Поиск · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="search" data-query="{{ request.GET.q|default:''|escape }}">
+  <div class="page-head">
+    <div>
+      <h1 class="h1">Поиск</h1>
+      <div class="muted">Результаты по задачам, проектам и сообщениям.</div>
+    </div>
+  </div>
+
+  <div class="card glass">
+    <div class="card-title">Результаты</div>
+    <div id="searchEmpty" class="muted">Введите запрос в строке поиска сверху.</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <div class="muted" style="margin-bottom:8px">Проекты</div>
+        <div id="searchProjects" class="list"></div>
+      </div>
+      <div>
+        <div class="muted" style="margin-bottom:8px">Задачи</div>
+        <div id="searchTasks" class="list"></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="muted" style="margin-bottom:8px">Сообщения</div>
+    <div id="searchMessages" class="list"></div>
+  </div>
+</div>
+{% endblock %}

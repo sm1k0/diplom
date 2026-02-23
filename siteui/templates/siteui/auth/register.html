@@ -1,0 +1,52 @@
+{% extends "siteui/auth/auth_base.html" %}
+{% block title %}Регистрация · Tusk{% endblock %}
+{% block content %}
+  <h1 class="h1">Регистрация</h1>
+  <p class="muted">Minimal fields, you can edit profile later.</p>
+
+  <form method="post" class="form">
+    {% csrf_token %}
+    <div class="grid2">
+      <div class="field">
+        <label>First name</label>
+        {{ form.first_name }}
+      </div>
+      <div class="field">
+        <label>Last name</label>
+        {{ form.last_name }}
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Почта</label>
+      {{ form.email }}
+    </div>
+    <div class="field">
+      <label>Логин</label>
+      {{ form.username }}
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label>Пароль</label>
+        {{ form.password1 }}
+      </div>
+      <div class="field">
+        <label>Repeat</label>
+        {{ form.password2 }}
+      </div>
+    </div>
+
+    {% if form.errors %}
+      <div class="alert alert-danger">
+        Please fix the highlighted fields and try again.
+      </div>
+    {% endif %}
+
+    <button class="btn btn-primary full" type="submit">Create</button>
+  </form>
+
+  <div class="auth-links">
+    <a href="{% url 'ui:login' %}">Назад ко входу</a>
+  </div>
+{% endblock %}

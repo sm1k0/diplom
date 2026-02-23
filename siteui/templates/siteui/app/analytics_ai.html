@@ -1,0 +1,73 @@
+{% extends "siteui/base.html" %}
+{% block title %}{% if request.LANGUAGE_CODE|slice:":2" == "en" %}AI Analytics · Tusk{% else %}ИИ-аналитика · Tusk{% endif %}{% endblock %}
+
+{% block content %}
+<div id="pageRoot" data-page="analytics-ai">
+  <div class="page-head">
+    <div>
+      {% if request.LANGUAGE_CODE|slice:":2" == "en" %}
+        <h1 class="h1">AI Analytics</h1>
+        <div class="muted">Utility score, anomalies, forecasts, and action recommendations.</div>
+      {% else %}
+        <h1 class="h1">ИИ-аналитика</h1>
+        <div class="muted">Полезность, аномалии, прогнозы и рекомендации.</div>
+      {% endif %}
+    </div>
+    <div class="head-actions">
+      <input class="input" type="date" id="aiStart" />
+      <input class="input" type="date" id="aiEnd" />
+      <select class="input" id="aiRoleView" style="max-width:170px">
+        {% if request.LANGUAGE_CODE|slice:":2" == "en" %}
+          <option value="">Auto role</option>
+          <option value="owner">Owner</option>
+          <option value="admin">Admin</option>
+          <option value="lead">Lead</option>
+          <option value="user">User</option>
+        {% else %}
+          <option value="">Авто роль</option>
+          <option value="owner">Владелец</option>
+          <option value="admin">Админ</option>
+          <option value="lead">Лид</option>
+          <option value="user">Пользователь</option>
+        {% endif %}
+      </select>
+      <select class="input" id="aiWorkspace" style="max-width:220px"></select>
+      <select class="input" id="aiProject" style="max-width:260px"></select>
+      {% if request.LANGUAGE_CODE|slice:":2" == "en" %}
+        <input class="input" type="number" id="aiUserId" placeholder="user_id (optional)" style="max-width:160px" />
+        <button class="btn btn-primary" type="button" id="aiReload">Refresh</button>
+      {% else %}
+        <input class="input" type="number" id="aiUserId" placeholder="user_id (необязательно)" style="max-width:160px" />
+        <button class="btn btn-primary" type="button" id="aiReload">Обновить</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card glass ai-meta-card">
+    <div class="row" style="gap:10px; flex-wrap:wrap; align-items:center">
+      {% if request.LANGUAGE_CODE|slice:":2" == "en" %}
+        <div class="badge badge-dim mono" id="aiRoleBadge">role: —</div>
+        <div class="badge badge-dim mono" id="aiPeriodBadge">period: —</div>
+        <div class="badge badge-dim mono" id="aiConfidenceBadge">confidence: —</div>
+        <div class="badge badge-dim mono" id="aiVolumeBadge">data: —</div>
+      {% else %}
+        <div class="badge badge-dim mono" id="aiRoleBadge">роль: —</div>
+        <div class="badge badge-dim mono" id="aiPeriodBadge">период: —</div>
+        <div class="badge badge-dim mono" id="aiConfidenceBadge">уверенность: —</div>
+        <div class="badge badge-dim mono" id="aiVolumeBadge">данные: —</div>
+      {% endif %}
+    </div>
+    <div id="aiWarnings" class="ai-warnings mt8"></div>
+  </div>
+
+  <div id="aiSections" class="ai-sections mt16">
+    <div class="card glass">
+      {% if request.LANGUAGE_CODE|slice:":2" == "en" %}
+        <div class="muted">Loading AI analytics...</div>
+      {% else %}
+        <div class="muted">Загрузка ИИ-аналитики...</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

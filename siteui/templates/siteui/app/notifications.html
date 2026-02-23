@@ -1,0 +1,35 @@
+{% extends "siteui/base.html" %}
+{% block title %}Уведомления · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="notifications">
+<div class="page-head">
+  <div>
+    <h1 class="h1">Уведомления</h1>
+    <div class="muted">События внутри системы.</div>
+  </div>
+  <div class="head-actions">
+    <button class="btn btn-ghost" type="button" id="markAllRead">прочитать всё</button>
+  </div>
+</div>
+
+<div class="card glass">
+  <div class="list" id="notifList">
+    <div class="muted">загрузка...</div>
+  </div>
+
+  <div class="row" id="notifPager" style="gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px">
+    <button class="btn btn-ghost" type="button" id="notifPrev">←</button>
+    <div class="muted mono" id="notifPageInfo">—</div>
+    <button class="btn btn-ghost" type="button" id="notifNext">→</button>
+    <div style="flex:1"></div>
+    <div class="muted">на странице</div>
+    <select class="input" id="notifPageSize" style="max-width:120px">
+      <option value="10">10</option>
+      <option value="25" selected>25</option>
+      <option value="50">50</option>
+      <option value="100">100</option>
+    </select>
+  </div>
+</div>
+</div>
+{% endblock %}

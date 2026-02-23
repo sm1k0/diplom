@@ -1,0 +1,69 @@
+{% extends "siteui/base.html" %}
+{% block title %}Задачи · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="tasks-list">
+<div class="page-head">
+  <div>
+    <h1 class="h1">Задачи</h1>
+    <div class="muted">Список с фильтрами и бейджами статуса.</div>
+  </div>
+  <div class="head-actions">
+    {% if UI_CAN_TASK_CREATE %}
+      <a class="btn btn-primary" href="{% url 'ui:task_create' %}">+ новая задача</a>
+    {% endif %}
+    <a class="btn btn-ghost" href="{% url 'ui:tasks_kanban' %}">канбан</a>
+  </div>
+</div>
+
+<div class="card glass">
+  <div class="row" style="gap:10px; flex-wrap:wrap; margin-bottom:12px">
+    <input class="input" id="fltQ" placeholder="Поиск..." style="max-width:260px" />
+    <select class="input" id="fltProject" style="max-width:180px"></select>
+    <select class="input" id="fltStatus" style="max-width:180px"></select>
+    <select class="input" id="fltPriority" style="max-width:140px">
+      <option value="">Приоритет</option>
+      <option value="1">низкий</option>
+      <option value="2">средний</option>
+      <option value="3">высокий</option>
+      <option value="4">срочно</option>
+    </select>
+    <select class="input" id="fltDue" style="max-width:160px">
+      <option value="">Дедлайн</option>
+      <option value="today">Сегодня</option>
+      <option value="overdue">Просрочено</option>
+      <option value="this_week">На неделе</option>
+    </select>
+    <button class="btn btn-ghost" id="applyFilters" type="button">применить</button>
+    <div style="flex:1"></div>
+    <select class="input" id="savedFilters" style="max-width:220px"></select>
+    <button class="btn btn-ghost" id="saveFilter" type="button">сохранить фильтр</button>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th><th>название</th><th>проект</th><th>приоритет</th><th>статус</th><th>срок</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="6" class="muted" id="tasksLoading">загрузка...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row" id="tasksPager" style="gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px">
+    <button class="btn btn-ghost" type="button" id="tasksPrev">←</button>
+    <div class="muted mono" id="tasksPageInfo">—</div>
+    <button class="btn btn-ghost" type="button" id="tasksNext">→</button>
+    <div style="flex:1"></div>
+    <div class="muted">на странице</div>
+    <select class="input" id="tasksPageSize" style="max-width:120px">
+      <option value="10">10</option>
+      <option value="25" selected>25</option>
+      <option value="50">50</option>
+      <option value="100">100</option>
+    </select>
+  </div>
+</div>
+</div>
+{% endblock %}

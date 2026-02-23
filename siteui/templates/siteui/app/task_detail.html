@@ -1,0 +1,50 @@
+{% extends "siteui/base.html" %}
+{% block title %}Задача #{{ task_id }} · Tusk{% endblock %}
+{% block content %}
+<div id="pageRoot" data-page="task-detail" data-task-id="{{ task_id }}">
+<div class="page-head">
+  <div>
+    <div class="muted mono" id="taskMeta">задача #...</div>
+    <h1 class="h1" id="taskTitle">...</h1>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-ghost" href="{% url 'ui:tasks_list' %}">назад</a>
+    <a class="btn btn-primary" href="{% url 'ui:messages' %}">открыть чат</a>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card glass">
+    <div class="card-title">детали</div>
+
+    <div class="kv">
+      <div class="kv-row"><div class="muted">статус</div><div><span class="badge badge-dim" id="taskстатус">...</span></div></div>
+      <div class="kv-row"><div class="muted">приоритет</div><div><span class="badge badge-dim" id="taskприоритет">...</span></div></div>
+      <div class="kv-row"><div class="muted">дедлайн</div><div class="mono" id="taskдедлайн">...</div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="muted">описание</div>
+    <div class="mt8" id="taskDesc"></div>
+  </div>
+
+  <div class="card glass">
+    <div class="card-title">чеклист</div>
+    <div class="checklist" id="taskчеклист"></div>
+  </div>
+</div>
+
+<div class="card glass mt16">
+  <div class="card-title">комментарии</div>
+  <div class="thread" id="taskкомментарии"><div class="muted">загрузка...</div></div>
+
+  <div class="divider"></div>
+
+  <div class="row">
+    <input class="input" id="commentInput" placeholder="Напишите комментарий… (@username, #TASK-123)" />
+    <button class="btn btn-primary" id="commentотправить" type="button">отправить</button>
+  </div>
+</div>
+</div>
+{% endblock %}

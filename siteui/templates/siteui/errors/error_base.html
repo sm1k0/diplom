@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Ошибка{% endblock %} · Tusk</title>
+  <link rel="stylesheet" href="{% static 'siteui/css/neo.css' %}?v=20260219-3">
+</head>
+<body class="neo theme-neo">
+  <div class="auth-shell">
+    <div class="auth-card glass" style="max-width:640px">
+      <div class="card-title mono" style="font-size:28px; margin-bottom:8px">
+        {% block code %}{{ error_code|default:"Ошибка" }}{% endblock %}
+      </div>
+      <div class="h1" style="font-size:24px; margin-bottom:10px">
+        {% block heading %}{{ error_title|default:"Что-то пошло не так" }}{% endblock %}
+      </div>
+      <div class="muted" style="margin-bottom:18px">
+        {% block message %}{{ error_message|default:"Пожалуйста, попробуйте позже." }}{% endblock %}
+      </div>
+      <div class="row" style="gap:10px; flex-wrap:wrap">
+        <a class="btn btn-primary" href="/dashboard/">На дашборд</a>
+        <a class="btn btn-ghost" href="/">На главную</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
